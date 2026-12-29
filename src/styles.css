@@ -1,0 +1,26 @@
+:root{--brasa:#E87524;--queimado:#C6531B;--creme:#F5EBDD}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#171717;color:var(--creme);font:16px/1.6 Manrope,sans-serif}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(3.5rem,12vw,9rem)}h2{font-size:clamp(2rem,5vw,3.2rem)}h3{font-size:1.6rem}a{color:var(--brasa)}img{max-width:100%}
+header{position:sticky;top:0;z-index:2;background:#101010;display:flex;justify-content:space-between;align-items:center;padding:10px 5%;border-bottom:3px solid var(--queimado)}
+.marca{font:1.8rem 'Bebas Neue';text-decoration:none;color:#fff}.marca small{display:block;font:.75rem Manrope;color:var(--brasa)}.marca img{height:40px}
+nav{display:flex;gap:20px;align-items:center}.menu{display:none}
+button,.btn,input,select,textarea{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #555;border-radius:4px;background:#242424;color:var(--creme)}
+.btn,button[aria-pressed=true]{background:var(--brasa);border-color:var(--brasa);color:#101010;font-weight:700;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid #fff}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:60px 5%;background:#101010 center/cover}.hero p{max-width:46ch}
+section{padding:56px 5%}
+.faixa{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:center;padding:18px;background:var(--queimado);color:#fff;font:1.4rem 'Bebas Neue'}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:16px 0;align-items:center}.abas button{white-space:nowrap}
+.grade{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:#242424;border:1px solid #383838;border-radius:6px;overflow:hidden}.card>div{padding:16px}
+.card img,.semfoto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .3s}.card:hover img{transform:scale(1.04)}
+.semfoto{display:grid;place-items:center;background:#101010;color:#999}
+.card b{display:block;color:var(--brasa);font-size:1.3rem}.card.off{opacity:.55}
+footer{padding:32px 5%;background:#101010}.pre{white-space:pre-line}
+.painel{max-width:420px;margin:auto;padding:24px 16px}.painel.largo{max-width:900px}.painel h1{font-size:2.4rem}
+form,.painel label{display:grid;gap:8px;margin-bottom:8px}.painel .check{display:flex;align-items:center}.previa{max-width:240px}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #383838}.linha span{flex:1 1 220px}
+@media(max-width:700px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#101010;padding:16px;flex-direction:column}nav.aberto{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

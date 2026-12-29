@@ -1,0 +1,11 @@
+rules_version='2';
+service cloud.firestore{match /databases/{db}/documents{
+ function admin(){return request.auth!=null&&exists(/databases/$(db)/documents/admins/$(request.auth.uid));}
+ match /admins/{uid}{allow get: if request.auth!=null&&request.auth.uid==uid; allow write: if false;}
+ match /produtos/{id}{allow read: if true; allow delete: if admin();
+  allow create,update: if admin()&&request.resource.data.nome is string&&request.resource.data.nome.size()>0
+   &&request.resource.data.preco is number&&request.resource.data.preco>0&&request.resource.data.categoriaId is string;}
+ match /categorias/{id}{allow read: if resource.data.ativa==true||admin(); allow get: if resource==null&&admin(); allow delete: if admin();
+  allow create,update: if admin()&&request.resource.data.nome is string&&request.resource.data.ativa is bool;}
+ match /configuracoes/restaurante{allow read: if true; allow write: if admin()&&request.resource.data.nome is string;}
+}}
